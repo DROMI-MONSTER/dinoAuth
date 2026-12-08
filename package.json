@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite",
     "typecheck": "tsc --noEmit",
-    "test": "bun test",
+    "test": "bun test tests",
     "build": "vite build"
   },
   "dependencies": {

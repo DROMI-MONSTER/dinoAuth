@@ -25,9 +25,13 @@ resume flows do not get consumed by `fetch`.
 
 ```sh
 bun run typecheck
-bun test
+bun run test
 bun run build
 ```
+
+Frontend tests live in the ignored `tests/` directory and run locally with
+`bun run test`; they are not included in deployments. Vercel rewrites the
+sign-in and sign-up page routes to the SPA entry point.
 
 The stageshow React kit used for the landing-page sign-in preview is included
 in `src/features/landing/kit/`; its MIT license is kept alongside the source.
