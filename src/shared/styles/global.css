@@ -1,0 +1,68 @@
+@import "tailwindcss";
+@import "@fontsource-variable/space-grotesk";
+
+@theme {
+  --color-paper: var(--din-paper);
+  --color-forest: var(--din-ink);
+  --color-leaf: var(--din-cobalt);
+  --color-mint: var(--din-citrus);
+  --color-ink: var(--din-ink);
+  --font-sans: "Space Grotesk Variable", "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+}
+
+:root {
+  --din-paper: #f2f5ff;
+  --din-surface: #fff;
+  --din-surface-muted: #e6ebff;
+  --din-ink: #16213a;
+  --din-cobalt: #3659ff;
+  --din-citrus: #d9f36a;
+  --din-coral: #ff7058;
+  --din-muted: #57647f;
+  --din-line: #cbd5ef;
+
+  color: var(--din-ink);
+  background: var(--din-paper);
+  font-family: var(--font-sans);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 88px;
+}
+
+body {
+  min-width: 320px;
+  margin: 0;
+}
+
+a {
+  color: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+:focus-visible {
+  outline: 3px solid var(--din-leaf);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

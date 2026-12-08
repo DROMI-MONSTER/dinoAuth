@@ -1,0 +1,34 @@
+import { createBrowserRouter, Link, Navigate } from 'react-router-dom'
+import { App } from './App'
+import { AuthPage } from '../features/auth/pages/AuthPage'
+
+export const router = createBrowserRouter([
+  {
+    path: '/',
+    element: <App />,
+  },
+  {
+    path: '/sign-in',
+    element: <AuthPage mode="sign-in" />,
+  },
+  {
+    path: '/sign-up',
+    element: <AuthPage mode="sign-up" />,
+  },
+  {
+    path: '/login',
+    element: <Navigate to="/sign-in" replace />,
+  },
+  {
+    path: '*',
+    element: (
+      <main className="mx-auto max-w-3xl px-6 py-20">
+        <h1 className="text-3xl font-semibold tracking-tight text-forest">Page not found</h1>
+        <p className="mt-3 text-ink/75">That page is not part of this DinoAuth site.</p>
+        <Link className="mt-6 inline-flex font-semibold text-leaf underline" to="/">
+          Return to DinoAuth
+        </Link>
+      </main>
+    ),
+  },
+])
