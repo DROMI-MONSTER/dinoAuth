@@ -1,6 +1,7 @@
 import { createBrowserRouter, Link, Navigate } from 'react-router-dom'
 import { App } from './App'
 import { AuthPage } from '../features/auth/pages/AuthPage'
+import { VerifyEmailPage } from '../features/auth/pages/VerifyEmailPage'
 
 export const router = createBrowserRouter([
   {
@@ -14,6 +15,10 @@ export const router = createBrowserRouter([
   {
     path: '/sign-up',
     element: <AuthPage mode="sign-up" />,
+  },
+  {
+    path: '/verify-email/:token',
+    element: <VerifyEmailPage />,
   },
   {
     path: '/login',
