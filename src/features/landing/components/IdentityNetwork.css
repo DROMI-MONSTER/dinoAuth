@@ -1,0 +1,387 @@
+.identity-network {
+  position: relative;
+  width: 100%;
+  max-width: 704px;
+  margin-left: auto;
+  overflow: hidden;
+  border: 1px solid var(--line-1);
+  border-radius: 26px;
+  background:
+    radial-gradient(90% 80% at 50% 46%, rgba(41, 61, 132, 0.14), transparent 64%),
+    linear-gradient(180deg, rgba(13, 20, 34, 0.88) 0%, rgba(8, 12, 22, 0.7) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.045), 0 44px 90px -42px rgba(0, 0, 0, 0.86);
+}
+
+.identity-network::before {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, rgba(255, 255, 255, 0.035), transparent 28%);
+  content: "";
+  pointer-events: none;
+}
+
+.identity-network__corner {
+  position: absolute;
+  z-index: 2;
+  width: 14px;
+  height: 14px;
+  border-color: rgba(170, 189, 229, 0.42);
+  border-style: solid;
+  pointer-events: none;
+}
+
+.identity-network__corner--tl {
+  top: 11px;
+  left: 11px;
+  border-width: 1px 0 0 1px;
+}
+
+.identity-network__corner--tr {
+  top: 11px;
+  right: 11px;
+  border-width: 1px 1px 0 0;
+}
+
+.identity-network__corner--bl {
+  bottom: 11px;
+  left: 11px;
+  border-width: 0 0 1px 1px;
+}
+
+.identity-network__corner--br {
+  right: 11px;
+  bottom: 11px;
+  border-width: 0 1px 1px 0;
+}
+
+.identity-network__svg {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: auto;
+  font-family: var(--font-display);
+}
+
+.identity-network__svg text {
+  fill: var(--text-1);
+  user-select: none;
+}
+
+.identity-network__protocols {
+  display: none;
+}
+
+.net-mono {
+  font-family: var(--mono) !important;
+  font-size: 10.4px;
+  font-weight: 500;
+  letter-spacing: 0.11em;
+  fill: var(--text-4) !important;
+}
+
+.net-meta__value {
+  font-size: 11.2px;
+  letter-spacing: 0.035em;
+  fill: var(--text-2) !important;
+}
+
+.net-ring {
+  fill: none;
+  pointer-events: none;
+}
+
+.net-ring--ticks {
+  stroke: rgba(158, 177, 214, 0.28);
+  stroke-dasharray: 0.9 10.5;
+  stroke-linecap: round;
+  stroke-width: 1.9;
+}
+
+.net-ring--outer {
+  stroke: rgba(158, 177, 214, 0.18);
+  stroke-width: 1.1;
+}
+
+.net-ring--arc {
+  stroke: rgba(126, 152, 255, 0.64);
+  stroke-dasharray: 84 282 38 184;
+  stroke-linecap: round;
+  stroke-width: 1.5;
+  transform-origin: center;
+}
+
+.net-ring--inner {
+  stroke: rgba(158, 177, 214, 0.15);
+  stroke-dasharray: 2 7;
+  stroke-width: 1.3;
+}
+
+.net-link {
+  fill: none;
+  stroke: rgba(158, 177, 214, 0.34);
+  stroke-width: 1.4;
+}
+
+.net-pulse {
+  fill: none;
+  stroke-linecap: round;
+  stroke-width: 2.1;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.net-pulse--request {
+  stroke: var(--accent-soft);
+  stroke-dasharray: 0.04 0.96;
+}
+
+.net-pulse--response {
+  stroke: var(--lime);
+  stroke-dasharray: 0.05 0.95;
+}
+
+.net-port {
+  fill: #0c1321;
+  stroke: rgba(174, 193, 233, 0.46);
+  stroke-width: 1.3;
+}
+
+.net-hub__halo {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.net-hub__plate {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.net-hub__mark {
+  color: #94aaff;
+}
+
+.net-hub__name {
+  font-size: 25px;
+  font-weight: 640;
+  letter-spacing: -0.045em;
+}
+
+.net-hub__kind {
+  font-size: 9.4px !important;
+  letter-spacing: 0.16em !important;
+  fill: var(--text-3) !important;
+}
+
+.net-hub__badge rect {
+  fill: rgba(200, 241, 105, 0.07);
+  stroke: rgba(200, 241, 105, 0.24);
+  stroke-width: 1;
+}
+
+.net-hub__badge circle {
+  fill: var(--lime);
+}
+
+.net-hub__badge text {
+  font-size: 9.2px !important;
+  letter-spacing: 0.09em !important;
+  fill: #d9f6a0 !important;
+}
+
+.net-chip rect {
+  fill: #0c1321;
+  stroke: rgba(158, 177, 214, 0.32);
+  stroke-width: 1;
+}
+
+.net-chip text {
+  font-size: 11.2px !important;
+  letter-spacing: 0.045em !important;
+  fill: #d2dcf0 !important;
+}
+
+.net-node {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.net-node__frame {
+  stroke: rgba(158, 177, 214, 0.32);
+  stroke-width: 1;
+  stroke-opacity: 0.56;
+}
+
+.net-node__icon rect {
+  fill: rgba(110, 139, 255, 0.08);
+  stroke: rgba(126, 152, 255, 0.26);
+  stroke-width: 1;
+}
+
+.net-node__glyph {
+  fill: none;
+  stroke: #aabaff;
+  stroke-width: 1.3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.net-node__name {
+  font-size: 15.6px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.net-node__meta {
+  font-size: 9.6px !important;
+  letter-spacing: 0.025em !important;
+  fill: var(--text-3) !important;
+}
+
+.net-state {
+  color: var(--text-4);
+}
+
+.net-state--idle {
+  opacity: 1;
+}
+
+.net-state--active,
+.net-state--verified {
+  opacity: 0;
+}
+
+.net-state--active {
+  color: var(--accent-soft);
+}
+
+.net-state--verified {
+  color: var(--lime);
+}
+
+.net-state__dot {
+  fill: currentColor;
+}
+
+.net-state__check {
+  color: currentColor;
+}
+
+.net-state__label {
+  font-size: 9.4px !important;
+  letter-spacing: 0.06em !important;
+  fill: currentColor !important;
+  text-transform: uppercase;
+}
+
+.net-legend line {
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.net-legend__req {
+  stroke: var(--accent-soft);
+}
+
+.net-legend__res {
+  stroke: var(--lime);
+}
+
+.net-legend text {
+  font-size: 8.6px !important;
+  letter-spacing: 0.085em !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .net-state--idle {
+    opacity: 0;
+  }
+
+  .net-state--verified {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 1024px) {
+  .identity-network {
+    max-width: 680px;
+    margin-inline: auto;
+  }
+}
+
+@media (max-width: 600px) {
+  .identity-network {
+    border-radius: 20px;
+  }
+
+  /*
+   * Keep the network legible on narrow screens: hide micro-labels that would
+   * shrink below readable sizes, enlarge the node names, and repeat the four
+   * protocol labels as an HTML strip below the diagram.
+   */
+  .identity-network__svg .net-meta,
+  .identity-network__svg .net-hub__kind,
+  .identity-network__svg .net-hub__badge,
+  .identity-network__svg .net-chip,
+  .identity-network__svg .net-legend,
+  .identity-network__svg .net-node__icon,
+  .identity-network__svg .net-node__meta,
+  .identity-network__svg .net-state__label {
+    display: none;
+  }
+
+  .identity-network__svg .net-node__name {
+    font-size: 25px;
+    transform: translate(-44px, 9px);
+  }
+
+  .identity-network__svg .net-hub__name {
+    font-size: 33px;
+  }
+
+  .identity-network__protocols {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 7px;
+    margin: 0;
+    padding: 0 14px 15px;
+    list-style: none;
+  }
+
+  .identity-network__protocols li {
+    border: 1px solid var(--line-2);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.025);
+    padding: 5px 9px;
+    color: var(--text-2);
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.035em;
+    white-space: nowrap;
+  }
+
+  .identity-network__corner {
+    width: 10px;
+    height: 10px;
+  }
+
+  .identity-network__corner--tl,
+  .identity-network__corner--tr {
+    top: 8px;
+  }
+
+  .identity-network__corner--bl,
+  .identity-network__corner--br {
+    bottom: 8px;
+  }
+
+  .identity-network__corner--tl,
+  .identity-network__corner--bl {
+    left: 8px;
+  }
+
+  .identity-network__corner--tr,
+  .identity-network__corner--br {
+    right: 8px;
+  }
+}

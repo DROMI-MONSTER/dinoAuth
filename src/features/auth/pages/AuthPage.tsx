@@ -1,11 +1,12 @@
 import { useState, type FormEvent } from 'react'
-import { Eye, EyeOff, Moon, ShieldCheck, Sun } from 'lucide-react'
+import { Eye, EyeOff, ShieldCheck } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { DinoAuthMark } from '../../../shared/components/DinoAuthMark'
+import { ThemeToggle } from '../../../shared/components/ui/theme-toggle'
+import { useTheme } from '../../../shared/theme/ThemeProvider'
 import './AuthPage.css'
 
 type AuthMode = 'sign-in' | 'sign-up'
-type Theme = 'light' | 'dark'
 type Notice = { kind: 'error' | 'success'; message: string }
 
 type AuthPageProps = {
@@ -14,7 +15,7 @@ type AuthPageProps = {
 
 export function AuthPage({ mode }: AuthPageProps) {
   const isSignUp = mode === 'sign-up'
-  const [theme, setTheme] = useState<Theme>('light')
+  const { theme } = useTheme()
   const [showPassword, setShowPassword] = useState(false)
   const [submitting, setSubmitting] = useState(false)
   const [notice, setNotice] = useState<Notice | null>(null)
@@ -105,19 +106,7 @@ export function AuthPage({ mode }: AuthPageProps) {
           <DinoAuthMark className="auth-brand__mark" />
           <span>DinoAuth</span>
         </Link>
-        <button
-          className="auth-theme-toggle"
-          type="button"
-          aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}
-          title={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}
-          onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')}
-        >
-          {theme === 'light' ? (
-            <Sun size={18} aria-hidden="true" />
-          ) : (
-            <Moon size={18} aria-hidden="true" />
-          )}
-        </button>
+        <ThemeToggle />
       </header>
 
       <main className="auth-frame">
@@ -223,6 +212,12 @@ export function AuthPage({ mode }: AuthPageProps) {
                   </small>
                 )}
               </label>
+
+              {!isSignUp && (
+                <p className="auth-forgot-link">
+                  <Link to="/forgot-password">Forgot password?</Link>
+                </p>
+              )}
 
               {isSignUp && (
                 <label

@@ -4,6 +4,28 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#f2f5ff" />
+    <style>
+      html[data-theme="dark"] {
+        background: #10162a;
+        color-scheme: dark;
+      }
+      html[data-theme="light"] {
+        background: #f2f5ff;
+        color-scheme: light;
+      }
+    </style>
+    <script>
+      // Apply the stored theme before the first paint so full page loads never flash the wrong canvas.
+      (function () {
+        try {
+          var stored = localStorage.getItem('dinoauth-theme')
+          var theme = stored === 'dark' ? 'dark' : 'light'
+          document.documentElement.dataset.theme = theme
+          var meta = document.querySelector('meta[name="theme-color"]')
+          if (meta) meta.content = theme === 'dark' ? '#10162a' : '#f2f5ff'
+        } catch (error) {}
+      })()
+    </script>
     <meta
       name="description"
       content="DinoAuth provides OAuth 2.0 and OpenID Connect sign-in for web, mobile, and desktop applications."

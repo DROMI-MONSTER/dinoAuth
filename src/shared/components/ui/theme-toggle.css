@@ -1,0 +1,22 @@
+/* Keep the track border neutral at rest; the accent appears on hover. */
+.din-theme-toggle {
+  border-color: var(--din-line);
+}
+
+.din-theme-toggle:focus-visible {
+  outline-color: var(--din-cobalt);
+}
+
+[data-theme="dark"] .din-theme-toggle:focus-visible {
+  outline-color: var(--din-citrus);
+}
+
+@media (hover: hover) {
+  .din-theme-toggle:hover {
+    border-color: var(--din-cobalt);
+  }
+
+  [data-theme="dark"] .din-theme-toggle:hover {
+    border-color: var(--din-citrus);
+  }
+}

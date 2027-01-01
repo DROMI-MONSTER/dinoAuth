@@ -1,18 +1,21 @@
-import { useState } from 'react'
+import { useEffect, useRef } from 'react'
+import { Link } from 'react-router-dom'
+import { gsap } from 'gsap'
 import {
   ArrowRight,
   ArrowUpRight,
   Code2,
   Laptop,
   MessageSquare,
-  Moon,
   Monitor,
   ShieldCheck,
   Smartphone,
-  Sun,
 } from 'lucide-react'
 import { MotionConfig, motion, useReducedMotion } from 'motion/react'
 import { DinoAuthMark } from '../../../shared/components/DinoAuthMark'
+import { ThemeToggle } from '../../../shared/components/ui/theme-toggle'
+import { useTheme } from '../../../shared/theme/ThemeProvider'
+import { HeroStage } from '../components/HeroStage'
 import './HomePage.css'
 
 const DISCOVERY_URL = 'https://dinoapi.anshdaerrox.me/.well-known/openid-configuration'
@@ -24,8 +27,6 @@ const SECTION_REVEAL = {
     transition: { duration: 0.45, ease: 'easeOut' as const },
   },
 }
-type Theme = 'light' | 'dark'
-
 const NAV_ITEMS = [
   { label: 'Features', href: '#features' },
   { label: 'Benefits', href: '#benefits' },
@@ -34,8 +35,114 @@ const NAV_ITEMS = [
 ]
 
 export function HomePage() {
-  const [theme, setTheme] = useState<Theme>('light')
+  const { theme } = useTheme()
   const prefersReducedMotion = useReducedMotion()
+  const navRef = useRef<HTMLElement>(null)
+  const navBoxRef = useRef<HTMLSpanElement>(null)
+
+  useEffect(() => {
+    const nav = navRef.current
+    const box = navBoxRef.current
+    if (!nav || !box) return
+
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const items = Array.from(nav.querySelectorAll<HTMLElement>('.site-nav__item'))
+    let shown = false
+    let prevX = 0
+    let prevY = 0
+
+    const moveTo = (item: HTMLElement | null) => {
+      if (!item) {
+        shown = false
+        gsap.killTweensOf(box)
+        gsap.to(box, {
+          autoAlpha: 0,
+          scaleX: 0.85,
+          scaleY: 0.7,
+          duration: reduce.matches ? 0 : 0.2,
+          ease: 'power2.in',
+          overwrite: 'auto',
+        })
+        return
+      }
+
+      const x = item.offsetLeft
+      const y = item.offsetTop
+      const dirX = Math.sign(x - prevX) || 1
+      const dirY = Math.sign(y - prevY)
+      prevX = x
+      prevY = y
+
+      const geometry = { x, y, width: item.offsetWidth, height: item.offsetHeight, autoAlpha: 1 }
+      const duration = reduce.matches ? 0 : 0.42
+
+      if (!shown) {
+        shown = true
+        gsap.killTweensOf(box)
+        gsap.set(box, { ...geometry, scaleX: 0.82, scaleY: 0.72, skewX: 0, skewY: 0 })
+        gsap.to(box, {
+          scaleX: 1,
+          scaleY: 1,
+          duration: reduce.matches ? 0 : 0.85,
+          ease: 'elastic.out(1, 0.28)',
+        })
+      } else {
+        gsap.killTweensOf(box, 'scaleX,scaleY,skewX,skewY')
+        gsap.to(box, { ...geometry, duration, ease: 'power3.out', overwrite: 'auto' })
+        // Direction-aware jelly wobble: squash toward the travel direction, then settle elastically.
+        gsap
+          .timeline()
+          .to(
+            box,
+            {
+              scaleX: 1.22,
+              scaleY: 0.78,
+              skewX: -12 * dirX,
+              skewY: dirY ? 9 * dirY : 0,
+              duration: reduce.matches ? 0 : 0.09,
+              ease: 'power2.out',
+            },
+            0,
+          )
+          .to(
+            box,
+            {
+              scaleX: 1,
+              scaleY: 1,
+              skewX: 0,
+              skewY: 0,
+              duration: reduce.matches ? 0 : 0.85,
+              ease: 'elastic.out(1, 0.28)',
+            },
+            0.09,
+          )
+      }
+    }
+
+    const cleanups: (() => void)[] = []
+    items.forEach((item) => {
+      const enter = () => moveTo(item)
+      item.addEventListener('mouseenter', enter)
+      item.addEventListener('focus', enter)
+      cleanups.push(() => {
+        item.removeEventListener('mouseenter', enter)
+        item.removeEventListener('focus', enter)
+      })
+    })
+
+    const leave = () => moveTo(null)
+    const blur = (event: FocusEvent) => {
+      if (!nav.contains(event.relatedTarget as Node | null)) moveTo(null)
+    }
+    nav.addEventListener('mouseleave', leave)
+    nav.addEventListener('focusout', blur)
+    cleanups.push(() => {
+      nav.removeEventListener('mouseleave', leave)
+      nav.removeEventListener('focusout', blur)
+    })
+
+    return () => cleanups.forEach((fn) => fn())
+  }, [])
 
   return (
     <MotionConfig reducedMotion="user">
@@ -46,12 +153,13 @@ export function HomePage() {
 
         <header className="site-header">
           <div className="site-header__inner">
-            <a className="wordmark" href="/" aria-label="DinoAuth home">
+            <Link className="wordmark" to="/" aria-label="DinoAuth home">
               <DinoAuthMark className="wordmark__mark" />
               <span>DinoAuth</span>
-            </a>
+            </Link>
 
-            <nav className="site-nav" aria-label="Main navigation">
+            <nav className="site-nav" aria-label="Main navigation" ref={navRef}>
+              <span className="site-nav__box" ref={navBoxRef} aria-hidden="true" />
               {NAV_ITEMS.map((item) => (
                 <a className="site-nav__item" href={item.href} key={item.href}>
                   <span>{item.label}</span>
@@ -60,58 +168,16 @@ export function HomePage() {
             </nav>
 
             <div className="site-header__actions">
-              <button
-                className="theme-toggle"
-                type="button"
-                aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}
-                title={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}
-                onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')}
-              >
-                {theme === 'light' ? (
-                  <Sun size={18} strokeWidth={1.9} aria-hidden="true" />
-                ) : (
-                  <Moon size={18} strokeWidth={1.9} aria-hidden="true" />
-                )}
-              </button>
-              <a className="login-button" href="/sign-in">
+              <ThemeToggle />
+              <Link className="login-button" to="/sign-in">
                 Log in
-              </a>
+              </Link>
             </div>
           </div>
         </header>
 
         <main id="main">
-          <section className="hero-section" aria-labelledby="hero-title">
-            <div className="hero-section__inner">
-              <div className="hero-copy">
-                <p className="release-badge">
-                  <span className="release-badge__dot" aria-hidden="true" />
-                  v1.0 is live
-                </p>
-                <h1 id="hero-title">
-                  <span>Let users in.</span>
-                  <span>Get back to building.</span>
-                </h1>
-                <p className="hero-summary">
-                  Standards-based sign-in for your app, with OAuth 2.0 and
-                  OpenID Connect at the core.
-                </p>
-                <div className="hero-actions">
-                  <a className="button button--primary" href="#features">
-                    Explore features <ArrowRight size={17} aria-hidden="true" />
-                  </a>
-                  <a
-                    className="button button--secondary"
-                    href={DISCOVERY_URL}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    Open OIDC discovery <ArrowUpRight size={16} aria-hidden="true" />
-                  </a>
-                </div>
-              </div>
-            </div>
-          </section>
+          <HeroStage />
 
           <motion.section
             className="page-section feature-section"
@@ -352,10 +418,10 @@ export function HomePage() {
         </main>
 
         <footer className="site-footer">
-          <a className="wordmark" href="/" aria-label="DinoAuth home">
+          <Link className="wordmark" to="/" aria-label="DinoAuth home">
             <DinoAuthMark className="wordmark__mark" />
             <span>DinoAuth</span>
-          </a>
+          </Link>
           <nav className="footer-nav" aria-label="Footer navigation">
             <a href={DISCOVERY_URL} target="_blank" rel="noreferrer">
               OIDC discovery

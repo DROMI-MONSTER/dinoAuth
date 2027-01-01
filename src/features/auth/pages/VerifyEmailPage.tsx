@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { useParams } from 'react-router-dom'
 import { ShieldCheck, AlertCircle, CheckCircle2 } from 'lucide-react'
 import { DinoAuthMark } from '../../../shared/components/DinoAuthMark'
+import { useTheme } from '../../../shared/theme/ThemeProvider'
 import './VerifyEmailPage.css'
 
 type VerifyStatus = 'idle' | 'pending' | 'success' | 'error'
@@ -10,6 +11,7 @@ type VerifyStatus = 'idle' | 'pending' | 'success' | 'error'
 type Notice = { kind: 'error' | 'success'; message: string }
 
 export function VerifyEmailPage() {
+  const { theme } = useTheme()
   const { token } = useParams<{ token: string }>()
   const [status, setStatus] = useState<VerifyStatus>('idle')
   const [notice, setNotice] = useState<Notice | null>(null)
@@ -78,7 +80,7 @@ export function VerifyEmailPage() {
   const isTokenMissing = !token
 
   return (
-    <div className="verify-shell">
+    <div className="verify-shell" data-theme={theme}>
       <a className="verify-skip-link" href="#verify-content">
         Skip to content
       </a>

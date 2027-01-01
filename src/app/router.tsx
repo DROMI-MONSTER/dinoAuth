@@ -1,6 +1,8 @@
 import { createBrowserRouter, Link, Navigate } from 'react-router-dom'
 import { App } from './App'
 import { AuthPage } from '../features/auth/pages/AuthPage'
+import { ForgotPasswordPage } from '../features/auth/pages/ForgotPasswordPage'
+import { ResetPasswordPage } from '../features/auth/pages/ResetPasswordPage'
 import { VerifyEmailPage } from '../features/auth/pages/VerifyEmailPage'
 
 export const router = createBrowserRouter([
@@ -19,6 +21,18 @@ export const router = createBrowserRouter([
   {
     path: '/verify-email/:token',
     element: <VerifyEmailPage />,
+  },
+  {
+    path: '/forgot-password',
+    element: <ForgotPasswordPage />,
+  },
+  {
+    path: '/reset-password/:token',
+    element: <ResetPasswordPage />,
+  },
+  {
+    path: '/reset-password',
+    element: <ResetPasswordPage />,
   },
   {
     path: '/login',
