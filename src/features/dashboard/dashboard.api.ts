@@ -23,11 +23,12 @@ export async function getDashboardProfile(signal?: AbortSignal): Promise<Dashboa
     )
   }
 
-  if (!isDashboardProfile(payload)) {
+  const profile = getData(payload)
+  if (!isDashboardProfile(profile)) {
     throw new DashboardApiError('The account service returned incomplete profile information.')
   }
 
-  return payload
+  return profile
 }
 
 export async function logoutDashboardSession(): Promise<void> {
@@ -71,4 +72,11 @@ function getMessage(payload: unknown): string | undefined {
   ) {
     return payload.message
   }
+}
+
+function getData(payload: unknown): unknown {
+  if (typeof payload === 'object' && payload !== null && 'data' in payload) {
+    return payload.data
+  }
+  return payload
 }
