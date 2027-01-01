@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react'
 import { Eye, EyeOff, ShieldCheck } from 'lucide-react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { DinoAuthMark } from '../../../shared/components/DinoAuthMark'
 import { ThemeToggle } from '../../../shared/components/ui/theme-toggle'
 import { useTheme } from '../../../shared/theme/ThemeProvider'
@@ -14,6 +14,7 @@ type AuthPageProps = {
 }
 
 export function AuthPage({ mode }: AuthPageProps) {
+  const navigate = useNavigate()
   const isSignUp = mode === 'sign-up'
   const { theme } = useTheme()
   const [showPassword, setShowPassword] = useState(false)
@@ -80,6 +81,11 @@ export function AuthPage({ mode }: AuthPageProps) {
       const message = isSignUp
         ? 'Your account was created. Follow the verification link when you receive it to activate sign-in.'
         : responseMessage || 'Signed in.'
+
+      if (!isSignUp) {
+        navigate('/dashboard', { replace: true })
+        return
+      }
 
       setNotice({ kind: 'success', message })
     } catch (error) {

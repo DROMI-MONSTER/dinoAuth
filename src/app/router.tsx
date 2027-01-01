@@ -15,6 +15,13 @@ export const router = createBrowserRouter([
     element: <AuthPage mode="sign-in" />,
   },
   {
+    path: '/dashboard',
+    lazy: async () => {
+      const { LeadsDashboard } = await import('../features/dashboard/pages/LeadsDashboard')
+      return { Component: LeadsDashboard }
+    },
+  },
+  {
     path: '/sign-up',
     element: <AuthPage mode="sign-up" />,
   },
