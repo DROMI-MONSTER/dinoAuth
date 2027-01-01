@@ -19,6 +19,10 @@ export const router = createBrowserRouter([
     element: <AuthPage mode="sign-up" />,
   },
   {
+    path: '/verify-email',
+    element: <VerifyEmailPage />,
+  },
+  {
     path: '/verify-email/:token',
     element: <VerifyEmailPage />,
   },

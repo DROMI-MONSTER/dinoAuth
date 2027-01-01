@@ -6,15 +6,18 @@ export type AuthApiResult = {
   message?: string
 }
 
-async function postAuthJson(
+async function postAuth(
   path: string,
-  body: Record<string, unknown>,
+  body?: Record<string, unknown>,
 ): Promise<AuthApiResult> {
+  const headers: Record<string, string> = {}
+  if (body !== undefined) headers['Content-Type'] = 'application/json'
+
   const response = await fetch(`${API_BASE_URL}${path}`, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers,
     credentials: 'include',
-    body: JSON.stringify(body),
+    body: body === undefined ? undefined : JSON.stringify(body),
   })
 
   let message: string | undefined
@@ -33,12 +36,16 @@ async function postAuthJson(
   return { ok: response.ok, status: response.status, message }
 }
 
+export function verifyEmail(token: string) {
+  return postAuth(`/verify-email/${encodeURIComponent(token)}`)
+}
+
 export function resetPassword(token: string, password: string) {
-  return postAuthJson(`/reset-password/${encodeURIComponent(token)}`, { password })
+  return postAuth(`/reset-password/${encodeURIComponent(token)}`, { password })
 }
 
 export function requestPasswordReset(email: string) {
-  return postAuthJson('/forget-password', { email })
+  return postAuth('/forget-password', { email })
 }
 
 function getResponseMessage(payload: unknown) {
