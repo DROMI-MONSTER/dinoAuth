@@ -13,13 +13,15 @@ bun install
 bun run dev
 ```
 
-Vite serves the frontend on `http://localhost:5173`. Configure the backend's
-`FRONTEND_URL` to that origin when running the identity provider locally.
-During development, Vite forwards authentication POSTs and OAuth/discovery
-requests to the backend on `http://localhost:4000`; GET requests to the
-`/sign-in` and `/sign-up` page paths remain on the frontend. A redirect from
-the sign-in POST is returned to the browser as a navigation target so OAuth
-resume flows do not get consumed by `fetch`.
+Vite serves the frontend on `http://localhost:3000`. Authentication and
+account-session requests use same-origin proxy paths so the browser can send
+the session cookie. Vite targets the hosted API by default; set
+`DINOAUTH_API_TARGET=http://localhost:4000` to use a local backend. When using
+the local backend, set its `FRONTEND_URL` to `http://localhost:3000`. Vercel
+proxies the same API paths in production, with private API responses marked
+`no-store`. GET requests to `/sign-in` and `/sign-up` remain SPA pages.
+Sign-in redirects are returned as navigation targets in development so OAuth
+resume flows are not consumed by `fetch`.
 
 ## Checks
 

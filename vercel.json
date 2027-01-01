@@ -1,5 +1,13 @@
 {
   "rewrites": [
+    {
+      "source": "/_api/:path*",
+      "destination": "https://dinoapi.anshdaerrox.me/:path*"
+    },
+    {
+      "source": "/oauth/:path*",
+      "destination": "https://dinoapi.anshdaerrox.me/oauth/:path*"
+    },
     { "source": "/sign-in", "destination": "/index.html" },
     { "source": "/sign-up", "destination": "/index.html" },
     { "source": "/dashboard", "destination": "/index.html" },
@@ -10,5 +18,19 @@
     { "source": "/forgot-password", "destination": "/index.html" },
     { "source": "/reset-password", "destination": "/index.html" },
     { "source": "/reset-password/:token", "destination": "/index.html" }
+  ],
+  "headers": [
+    {
+      "source": "/_api/:path*",
+      "headers": [
+        { "key": "Cache-Control", "value": "no-store" }
+      ]
+    },
+    {
+      "source": "/oauth/:path*",
+      "headers": [
+        { "key": "Cache-Control", "value": "no-store" }
+      ]
+    }
   ]
 }

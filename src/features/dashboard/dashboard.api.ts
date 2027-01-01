@@ -1,6 +1,6 @@
 import { isDashboardProfile, type DashboardProfile } from './dashboard.types'
 
-const API_BASE_URL = 'https://dinoapi.anshdaerrox.me'
+const API_BASE_URL = '/_api'
 
 export class DashboardApiError extends Error {
   constructor(
@@ -13,7 +13,7 @@ export class DashboardApiError extends Error {
 }
 
 export async function getDashboardProfile(signal?: AbortSignal): Promise<DashboardProfile> {
-  const response = await request('/me', { method: 'GET', signal })
+  const response = await request(`${API_BASE_URL}/me`, { method: 'GET', signal })
   const payload = await readPayload(response)
 
   if (!response.ok) {
@@ -32,7 +32,7 @@ export async function getDashboardProfile(signal?: AbortSignal): Promise<Dashboa
 }
 
 export async function logoutDashboardSession(): Promise<void> {
-  const response = await request('/logout', { method: 'POST' })
+  const response = await request(`${API_BASE_URL}/logout`, { method: 'POST' })
 
   if (!response.ok) {
     const payload = await readPayload(response)
@@ -45,7 +45,7 @@ export async function logoutDashboardSession(): Promise<void> {
 
 async function request(path: string, init: RequestInit): Promise<Response> {
   try {
-    return await fetch(`${API_BASE_URL}${path}`, {
+    return await fetch(path, {
       ...init,
       credentials: 'include',
     })

@@ -13,6 +13,8 @@ type AuthPageProps = {
   mode: AuthMode
 }
 
+const API_BASE_URL = '/_api'
+
 export function AuthPage({ mode }: AuthPageProps) {
   const navigate = useNavigate()
   const isSignUp = mode === 'sign-up'
@@ -48,7 +50,7 @@ export function AuthPage({ mode }: AuthPageProps) {
         }
 
     try {
-        const response = await fetch(`https://dinoapi.anshdaerrox.me/${mode}`, {
+        const response = await fetch(`${API_BASE_URL}/${mode}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         credentials: 'include',
